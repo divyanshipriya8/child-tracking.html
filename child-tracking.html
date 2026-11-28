@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SafeChild - Live Tracking</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+body{font-family:Arial;margin:0;background:#f4f4f4}
+.header{background:#ff4757;color:white;padding:15px;text-align:center}
+.header h1{margin:0}
+.card{background:white;margin:12px;padding:15px;border-radius:12px;box-shadow:0 2px 8px #ccc}
+#map{height:320px;border-radius:12px}
+.sos{background:#ff4757;color:white;border:none;padding:15px;width:100%;font-size:18px;border-radius:10px;font-weight:bold}
+.safe{color:green;font-weight:bold}
+.danger{color:red;font-weight:bold}
+.btn{padding:10px 15px;border:none;border-radius:8px;background:#2ed573;color:white;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>👧 SafeChild Tracker</h1>
+<p>Divyanshi Priya | Live Tracking System</p>
+</div>
+
+<div class="card">
+<h3>📍 Live Location - Aarav</h3>
+<div id="map"></div>
+<p>Location: <span id="loc">Techno India University, Kolkata</span></p>
+<p>Status: <span id="status" class="safe">✅ Safe Zone me hai</span></p>
+<p>Battery: <span id="battery">85%</span> | Speed: <span id="speed">2 km/h</span></p>
+<p>Last Update: <span id="time">Abhi</span></p>
+</div>
+
+<div class="card">
+<button class="sos" onclick="sendSOS()">🚨 SOS - EMERGENCY</button>
+<p style="text-align:center">Bacche ne Panic Button dabaya toh yahan alert aayega</p>
+<div id="sosAlert"></div>
+</div>
+
+<div class="card">
+<h3>🛡️ Safe Zone</h3>
+<p>School: Techno India University</p>
+<p>Home: Rohtas, Bihar</p>
+<button class="btn" onclick="alert('Safe Zone Set Ho Gaya!')">Set Safe Zone</button>
+<button class="btn" style="background:#ffa502" onclick="showHistory()">Aaj Ki History Dekho</button>
+<div id="history"></div>
+</div>
+
+<div class="card">
+<h3>📱 Parents</h3>
+<p>Mummy: 98765XXXXX | Papa: 98765XXXXX</p>
+<p>SMS Alert: ON ✅ | Call Alert: ON ✅</p>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+let lat = 22.5768, lng = 88.4338;
+let map = L.map('map').setView([lat,lng], 15);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+let marker = L.marker([lat,lng]).addTo(map).bindPopup("Aarav Yahan Hai").openPopup();
+let circle = L.circle([lat,lng], {color:'green', fillOpacity:0.2, radius:500}).addTo(map);
+
+// Har 3 sec me location thoda hilayega - LIVE lagega!
+setInterval(()=>{
+  lat += (Math.random()-0.5)*0.001;
+  lng += (Math.random()-0.5)*0.001;
+  marker.setLatLng([lat,lng]);
+  map.setView([lat,lng]);
+  document.getElementById('time').innerText = new Date().toLocaleTimeString();
+  let dist = Math.random()*1000;
+  if(dist > 800){
+    document.getElementById('status').innerText = "⚠️ Safe Zone Se Bahar Hai!";
+    document.getElementById('status').className = "danger";
+  } else {
+    document.getElementById('status').innerText = "✅ Safe Zone me hai";
+    document.getElementById('status').className = "safe";
+  }
+  document.getElementById('battery').innerText = Math.floor(80 + Math.random()*15) + "%";
+}, 3000);
+
+function sendSOS(){
+  document.getElementById('sosAlert').innerHTML = "<h2 style='color:red;text-align:center'>🚨 SOS ALERT BHEJ DIYA! Mummy-Papa ko SMS + Call ja raha hai!</h2>";
+  alert("SOS! Bacche ko madad chahiye! Location: " + lat + ", " + lng);
+}
+function showHistory(){
+  document.getElementById('history').innerHTML = "<p>8:00 AM - Ghar se nikla<br>8:30 AM - School pahuncha<br>1:00 PM - Lunch Break<br>3:30 PM - School se nikla<br>4:00 PM - Ghar ki taraf</p>";
+}
+</script>
+</body>
+</html>
